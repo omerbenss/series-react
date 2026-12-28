@@ -1,16 +1,37 @@
-# React + Vite
+# Series React
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+פרויקט React שמציג רשימת סדרות, מאפשר לראות את העונות והפרקים של כל סדרה ולהצביע לפרקים שאהבנו.
 
-Currently, two official plugins are available:
+## איך מריצים את הפרויקט?
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+קודם מתקינים את הספריות:
 
-## React Compiler
+```bash
+npm install
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+אחר כך מפעילים את הפרויקט:
 
-## Expanding the Oxlint configuration
+```bash
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## תשובות לשאלות
+
+### 1. למה המשתנה votes גדל בקונסול אבל המסך לא השתנה?
+
+המשתנה votes היה משתנה רגיל ב-JavaScript, ולכן הוא השתנה בכל לחיצה והקונסול הציג את הערך החדש.
+אבל React לא ידע שצריך לעדכן את המסך, כי שינוי של משתנה רגיל לא גורם לרינדור מחדש.
+כשמשתמשים ב-useState, React שומר את הערך וכשמעדכנים אותו בעזרת פונקציית העדכון, הוא מרנדר מחדש את הקומפוננטה ומציג את המספר החדש.
+
+### 2. איזה key בחרנו ב-SeriesList ולמה לא להשתמש ב-index?
+
+בחרנו להשתמש ב-id של כל סדרה בתור key, כי זה מזהה ייחודי שלא משתנה גם אם הסדר של הרשימה משתנה.
+לא כדאי להשתמש ב-index כי אם מוסיפים, מוחקים או משנים את סדר הסדרות, המיקום של כל סדרה יכול להשתנות.
+במצב כזה React עלול לשייך מידע או מצב של קומפוננטה לסדרה הלא נכונה.
+
+### 3. למה מיינו עותק של המערך בחלק C3?
+
+מיינו עותק של המערך כדי לא לשנות את המערך המקורי של הסדרות.
+הפעולה sort משנה את המערך שעליו מפעילים אותה, ולכן אם היינו ממיינים ישירות את series, הסדר המקורי שלו היה משתנה.
+כשיוצרים עותק לפני המיון, אפשר להציג את הסדרות לפי הסדר הרצוי בלי לשנות את הנתונים המקוריים.
