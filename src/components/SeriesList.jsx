@@ -1,6 +1,6 @@
 import SeriesCard from "./SeriesCard";
 
-function SeriesList({ series }) {
+function SeriesList({ series, savedSeries, toggleSaved }) {
   return (
     <section className="series-list">
       {series.map((item) => (
@@ -13,6 +13,8 @@ function SeriesList({ series }) {
           ended={item.ended}
           nextYear={item.nextSeason?.year}
           seasons={item.seasons}
+          saved={savedSeries.includes(item.id)}
+          onToggleSaved={() => toggleSaved(item.id)}
         />
       ))}
     </section>
